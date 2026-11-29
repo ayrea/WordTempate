@@ -1,11 +1,15 @@
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Wordprocessing;
+using W15 = DocumentFormat.OpenXml.Office2013.Word;
 
 namespace WordTempate.Templating;
 
 internal static class ContentControlFiller
 {
-    public static IReadOnlyList<string> Fill(OpenXmlElement scope, IReadOnlyDictionary<string, string> values)
+    public static IReadOnlyList<string> Fill(
+        OpenXmlElement scope,
+        IReadOnlyDictionary<string, string> values,
+        bool skipControlsInsideRepeatingSections = false)
     {
         var filledTags = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
@@ -18,6 +22,11 @@ internal static class ContentControlFiller
             }
 
             if (IsRepeatingSection(control) || IsRepeatingSectionItem(control))
+            {
+                continue;
+            }
+
+            if (skipControlsInsideRepeatingSections && IsInsideRepeatingSection(control))
             {
                 continue;
             }
@@ -75,9 +84,12 @@ internal static class ContentControlFiller
         control.ChildElements.FirstOrDefault(child =>
             child is SdtContentRun or SdtContentBlock or SdtContentRow or SdtContentCell);
 
+    private static bool IsInsideRepeatingSection(OpenXmlElement control) =>
+        control.Ancestors<SdtElement>().Any(IsRepeatingSection);
+
     private static bool IsRepeatingSection(SdtElement control) =>
-        control.SdtProperties?.GetFirstChild<DocumentFormat.OpenXml.Office2013.Word.SdtRepeatedSection>() is not null;
+        control.SdtProperties?.GetFirstChild<W15.SdtRepeatedSection>() is not null;
 
     private static bool IsRepeatingSectionItem(SdtElement control) =>
-        control.SdtProperties?.GetFirstChild<DocumentFormat.OpenXml.Office2013.Word.SdtRepeatedSectionItem>() is not null;
+        control.SdtProperties?.GetFirstChild<W15.SdtRepeatedSectionItem>() is not null;
 }

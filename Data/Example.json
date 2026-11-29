@@ -1,0 +1,8 @@
+{
+  "Surname": "Smith",
+  "GivenName": "Jane",
+  "Items": [
+    { "Col1": "1", "Col2": "Widget A" },
+    { "Col1": "2", "Col2": "Widget B" }
+  ]
+}

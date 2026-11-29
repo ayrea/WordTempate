@@ -2,7 +2,7 @@
   "profiles": {
     "WordTempate": {
       "commandName": "Project",
-      "commandLineArgs": "\"c:\\Git\\WordTempate\\Tempates\\TempateContentControls.docx\" \"c:\\Git\\WordTempate\\Output\\Populated.docx\""
+      "commandLineArgs": "\"c:\\Git\\WordTempate\\Data\\Example.json\" \"c:\\Git\\WordTempate\\Tempates\\TempateContentControls.docx\" \"c:\\Git\\WordTempate\\Output\\Populated.docx\""
     }
   }
 }
